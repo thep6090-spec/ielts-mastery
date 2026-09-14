@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS 9.0 Mastery Hub - AI Powered Platform</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --success: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 260px;
+            background-color: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .brand {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-items {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 12px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background-color: #283548;
+            color: var(--accent);
+        }
+
+        /* Main Workspace */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 30px;
+        }
+
+        .tab-panel {
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .tab-panel.active {
+            display: flex;
+        }
+
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        p.description {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Controls & Inputs */
+        textarea, input[type="text"] {
+            width: 100%;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            color: var(--text-main);
+            font-size: 1rem;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus, input[type="text"]:focus {
+            border-color: var(--accent);
+        }
+
+        button.btn-action {
+            background-color: var(--accent);
+            color: #000;
+            font-weight: 600;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+            align-self: flex-start;
+            margin-top: 10px;
+        }
+
+        button.btn-action:hover {
+            background-color: var(--accent-hover);
+            color: #fff;
+        }
+
+        /* Output Box */
+        .output-box {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 15px;
+            white-space: pre-line;
+            line-height: 1.6;
+        }
+
+        /* Config Modal for API Key */
+        .api-config {
+            background-color: #1a2332;
+            border: 1px solid #3b82f6;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .vocab-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .vocab-card h4 {
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="brand">🚀 IELTS 9.0 Hub</div>
+        <ul class="nav-items">
+            <li><button class="nav-btn active" onclick="switchTab('speaking')">🎙️ AI Speaking Coach</button></li>
+            <li><button class="nav-btn" onclick="switchTab('writing')">✍️ Writing Evaluator</button></li>
+            <li><button class="nav-btn" onclick="switchTab('reading')">📖 Reading & Collocation</button></li>
+            <li><button class="nav-btn" onclick="switchTab('spaced')">🧠 Spaced Repetition</button></li>
+        </ul>
+    </div>
+
+    <!-- Main Content Workspace -->
+    <div class="main-content">
+
+        <!-- API Key Configuration -->
+        <div class="api-config">
+            <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 5px;">
+                🔑 Nhập Google Gemini API Key để kích hoạt AI (Miễn phí từ Google AI Studio):
+            </label>
+            <input type="text" id="apiKey" placeholder="Dán Gemini API Key của bạn vào đây..." />
+        </div>
+
+        <!-- TAB 1: SPEAKING -->
+        <div id="tab-speaking" class="tab-panel active">
+            <div class="card">
+                <h2>AI Speaking Coach (Luyện Phản Xạ & Sửa Lỗi)</h2>
+                <p class="description">Luyện tập câu trả lời Speaking Part 2/3. Hệ thống sẽ phân tích từ vựng, sửa lỗi phát âm/ngữ pháp và đưa ra bản nâng cấp chuẩn Band 9.0.</p>
+                
+                <textarea id="speakingInput" rows="4" placeholder="Nhập câu trả lời bằng tiếng Anh hoặc dùng tính năng ghi âm giọng nói của thiết bị..."></textarea>
+                <button class="btn-action" onclick="analyzeSpeaking()">Phân Tích & Sửa Lỗi Band 9</button>
+
+                <div id="speakingOutput" class="output-box" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- TAB 2: WRITING -->
+        <div id="tab-writing" class="tab-panel">
+            <div class="card">
+                <h2>IELTS Writing Task 2 Evaluator</h2>
+                <p class="description">Chấm điểm chi tiết dựa trên 4 tiêu chí: TR, CC, LR, GRA. Chỉ ra lỗi sai và tái cấu trúc câu văn theo văn phong học thuật cao cấp.</p>
+                
+                <input type="text" id="writingTopic" placeholder="Đề bài (Topic)..." style="margin-bottom: 10px;" />
+                <textarea id="writingInput" rows="10" placeholder="Dán bài luận (Essay) của bạn vào đây..."></textarea>
+                <button class="btn-action" onclick="evaluateWriting()">Chấm Điểm & Phân Tích Chi Tiết</button>
+
+                <div id="writingOutput" class="output-box" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- TAB 3: READING & MINER -->
+        <div id="tab-reading" class="tab-panel">
+            <div class="card">
+                <h2>Deep Reading & Vocab Miner</h2>
+                <p class="description">Dán một đoạn văn bản/bài báo bản xứ (The Economist, HBR...). AI sẽ tự động trích xuất các Collocations, Idioms và cấu trúc ngữ pháp cao cấp.</p>
+                
+                <textarea id="readingInput" rows="8" placeholder="Dán đoạn văn bản tiếng Anh vào đây..."></textarea>
+                <button class="btn-action" onclick="extractVocab()">Trích Xuất Từ Vựng Band 9</button>
+
+                <div id="readingOutput" class="output-box" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- TAB 4: SPACED REPETITION -->
+        <div id="tab-spaced" class="tab-panel">
+            <div class="card">
+                <h2>Kho Từ Vựng & Chu Kỳ Ôn Tập (SRS)</h2>
+                <p class="description">Lưu trữ các cụm từ nâng cao đã học và theo dõi chu kỳ nhắc lại để ghi nhớ vĩnh viễn.</p>
+                
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="newWord" placeholder="Từ / Cụm từ (ví dụ: Imperative)" />
+                    <input type="text" id="wordMeaning" placeholder="Ý nghĩa & Ngữ cảnh" />
+                    <button class="btn-action" style="margin-top:0;" onclick="addVocab()">Thêm Từ</button>
+                </div>
+
+                <div class="vocab-grid" id="vocabContainer">
+                    <!-- Dynamic Vocabulary Cards -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Tab Navigation
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Gemini AI API Call Wrapper
+        async function callGemini(prompt) {
+            const apiKey = document.getElementById('apiKey').value.trim();
+            if (!apiKey) {
+                alert('Vui lòng nhập Gemini API Key ở ô phía trên!');
+                return null;
+            }
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+            
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: prompt }] }]
+                    })
+                });
+
+                const data = await response.json();
+                if (data.candidates && data.candidates[0].content.parts[0].text) {
+                    return data.candidates[0].content.parts[0].text;
+                } else {
+                    return "Đã xảy ra lỗi khi kết nối AI. Vui lòng kiểm tra lại API Key.";
+                }
+            } catch (err) {
+                return "Lỗi kết nối: " + err.message;
+            }
+        }
+
+        // Feature 1: Analyze Speaking
+        async function analyzeSpeaking() {
+            const text = document.getElementById('speakingInput').value;
+            if (!text) return;
+            const outputDiv = document.getElementById('speakingOutput');
+            outputDiv.style.display = 'block';
+            outputDiv.innerText = 'Đang phân tích câu trả lời...';
+
+            const prompt = `Act as an expert IELTS Examiner for Speaking (Band 9.0). Analyze this candidate response:
+            "${text}"
+            
+            Provide structured feedback in Vietnamese:
+            1. Advanced Grammar & Vocabulary upgrades (Show Band 9 alternative phrases).
+            2. Cohesion & Natural phrasing adjustments.
+            3. Band 9 Rewrite version.`;
+
+            const result = await callGemini(prompt);
+            if (result) outputDiv.innerText = result;
+        }
+
+        // Feature 2: Evaluate Writing
+        async function evaluateWriting() {
+            const topic = document.getElementById('writingTopic').value;
+            const essay = document.getElementById('writingInput').value;
+            if (!essay) return;
+            
+            const outputDiv = document.getElementById('writingOutput');
+            outputDiv.style.display = 'block';
+            outputDiv.innerText = 'Đang chấm bài luận theo 4 tiêu chí IELTS...';
+
+            const prompt = `Act as an official IELTS Writing Task 2 Examiner. Evaluate this essay.
+            Topic: ${topic}
+            Essay: ${essay}
+
+            Provide feedback in Vietnamese with strict Band 9 criteria:
+            1. Estimated Band Score for: TR, CC, LR, GRA, and Overall.
+            2. Line-by-line detailed correction (highlighting weak style, informal words, or errors).
+            3. Band 9 Model Paragraph Rewrite.`;
+
+            const result = await callGemini(prompt);
+            if (result) outputDiv.innerText = result;
+        }
+
+        // Feature 3: Extract Vocab
+        async function extractVocab() {
+            const text = document.getElementById('readingInput').value;
+            if (!text) return;
+
+            const outputDiv = document.getElementById('readingOutput');
+            outputDiv.style.display = 'block';
+            outputDiv.innerText = 'Đang phân tích và trích xuất cụm từ nâng cao...';
+
+            const prompt = `Extract all high-level C1/C2 collocations, academic phrases, and idiomatic expressions from this text:
+            "${text}"
+
+            Format response in clear Vietnamese bullet points with:
+            - Original Phrase
+            - Contextual Meaning
+            - Example Sentence for IELTS Writing/Speaking.`;
+
+            const result = await callGemini(prompt);
+            if (result) outputDiv.innerText = result;
+        }
+
+        // Feature 4: Spaced Repetition Local System
+        let vocabList = JSON.parse(localStorage.getItem('ielts_vocab') || '[]');
+
+        function renderVocab() {
+            const container = document.getElementById('vocabContainer');
+            container.innerHTML = '';
+            vocabList.forEach((item, index) => {
+                container.innerHTML += `
+                    <div class="vocab-card">
+                        <h4>${item.word}</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">${item.meaning}</p>
+                        <p style="font-size: 0.75rem; color: var(--accent); margin-top: 8px;">Ôn lại: Sau ${item.nextReview} ngày</p>
+                    </div>
+                `;
+            });
+        }
+
+        function addVocab() {
+            const word = document.getElementById('newWord').value;
+            const meaning = document.getElementById('wordMeaning').value;
+            if (!word) return;
+
+            vocabList.push({ word, meaning, nextReview: 1 });
+            localStorage.setItem('ielts_vocab', JSON.stringify(vocabList));
+            document.getElementById('newWord').value = '';
+            document.getElementById('wordMeaning').value = '';
+            renderVocab();
+        }
+
+        // Initial Load
+        renderVocab();
+    </script>
+</body>
+</html>				
