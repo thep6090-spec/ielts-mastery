@@ -1,0 +1,10 @@
+import {createRequire} from 'module';import fs from 'fs';import http from 'http';import path from 'path';const {chromium}=createRequire(import.meta.url)('playwright');
+// shot.mjs bundle out fn arg...   |  shot.mjs bundle dir render worker n fps dur
+const [,,bun,out,fn,...a]=process.argv;const root=path.resolve('../assets');
+const sv=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(q.url.split('?')[0]));if(q.url=='/'){r.setHeader('content-type','text/html');return r.end('<canvas id=c></canvas>')}if(!f.startsWith(root)||!fs.existsSync(f)){r.statusCode=404;return r.end()}r.end(fs.readFileSync(f))}).listen(0,async()=>{
+const br=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await br.newPage();const seen={};p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>{const t=m.text().slice(0,900);if(!/ReadPixels|GL Driver/.test(t)&&(seen[t]=(seen[t]||0)+1)<2)console.log(t)});
+await p.goto(`http://localhost:${sv.address().port}/`);await p.addScriptTag({path:bun});try{await p.waitForFunction('window.ready',null,{timeout:60000})}catch(e){console.log('not ready');process.exit(1)}
+const grab=async(f,q=.95)=>{const d=await p.evaluate(q=>document.getElementById('c').toDataURL('image/jpeg',q),q);fs.writeFileSync(f+'~',Buffer.from(d.slice(23),'base64'));fs.renameSync(f+'~',f)};const t0=Date.now();let n=0;
+if(fn=='render'){fs.mkdirSync(out,{recursive:true});const[w,N,fps,dur,from=0]=a.map(Number);for(let i=Math.ceil(from*fps/N)*N+w;i<Math.round(fps*dur);i+=N){const f=`${out}/${String(i).padStart(5,'0')}.jpg`;if(fs.existsSync(f))continue;await p.evaluate(t=>frame(t),i/fps+1e-5);await grab(f);n++}}
+else for(const v of a){fs.mkdirSync(out,{recursive:true});await p.evaluate(([f,v])=>window[f](v),[fn,+v]);await grab(`${out}/t${(+v).toFixed(2).padStart(5,'0')}.jpg`,.9);n++}
+console.log(n,'frames',((Date.now()-t0)/1000/n).toFixed(2),'s/frame');await br.close();sv.close()});
