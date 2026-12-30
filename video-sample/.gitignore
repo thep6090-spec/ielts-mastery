@@ -3,3 +3,4 @@
 node_modules/
 fr/
 bundle.js
+*.zip
