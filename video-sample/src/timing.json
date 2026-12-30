@@ -1,0 +1,67 @@
+[
+ {
+  "id": "intro",
+  "en": "What if gravity doubled... every single hour?",
+  "vi": "Nếu cứ mỗi giờ, trọng lực lại tăng gấp đôi thì sao?",
+  "s": 0.35,
+  "voice": 3.029,
+  "e": 3.929,
+  "s0": 0
+ },
+ {
+  "id": "phone",
+  "en": "Hour one. Everything weighs twice as much. Your phone hits the ground like a brick.",
+  "vi": "Giờ thứ nhất. Mọi thứ nặng gấp đôi. Điện thoại rơi xuống như cục gạch.",
+  "s": 3.929,
+  "voice": 5.291,
+  "e": 9.57
+ },
+ {
+  "id": "jump",
+  "en": "You try to jump. And you get... about this high.",
+  "vi": "Bạn thử nhảy lên. Và chỉ được... chừng này.",
+  "s": 9.57,
+  "voice": 2.965,
+  "e": 13.135
+ },
+ {
+  "id": "balls",
+  "en": "Hour two. Four times gravity. Your head now feels like four bowling balls, stacked on your neck.",
+  "vi": "Giờ thứ hai. Trọng lực gấp bốn. Đầu bạn nặng như bốn quả bowling đè lên cổ.",
+  "s": 13.135,
+  "voice": 6.528,
+  "e": 20.063
+ },
+ {
+  "id": "pilot",
+  "en": "Hour three. Eight times. This is where fighter pilots start to black out. And they have special suits. You have a hoodie.",
+  "vi": "Giờ thứ ba. Gấp tám. Đến mức này, phi công tiêm kích cũng bắt đầu ngất. Mà họ có đồ bảo hộ. Bạn thì có áo hoodie.",
+  "s": 20.063,
+  "voice": 7.744,
+  "e": 28.207
+ },
+ {
+  "id": "trees",
+  "en": "Behind you, the trees begin to snap.",
+  "vi": "Phía sau bạn, cây cối bắt đầu gãy.",
+  "s": 28.207,
+  "voice": 2.347,
+  "e": 31.254
+ },
+ {
+  "id": "crater",
+  "en": "Hour four. Sixteen times gravity. You now weigh more than a ton.",
+  "vi": "Giờ thứ tư. Gấp mười sáu. Giờ bạn nặng hơn một tấn.",
+  "s": 31.254,
+  "voice": 4.288,
+  "e": 36.042
+ },
+ {
+  "id": "moon",
+  "en": "And that's not even the worst part. Because when you look up... the moon is getting closer.",
+  "vi": "Nhưng đó chưa phải điều tệ nhất. Vì khi bạn nhìn lên... mặt trăng đang tiến lại gần.",
+  "s": 36.042,
+  "voice": 5.077,
+  "e": 43.719
+ }
+]

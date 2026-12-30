@@ -1,0 +1,5 @@
+*.mp4
+*.wav
+node_modules/
+fr/
+bundle.js
