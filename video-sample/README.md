@@ -16,7 +16,7 @@ Chạy trong `src/` theo thứ tự:
 
 ## Bản 2 (`src-v2/`): 18 giây, 1080p, 60 fps, 5 bối cảnh
 
-Cùng cách dựng với bản 1, thêm hậu kỳ (`look.js`: viền mực, ánh sáng viền, xóa phông, tia nắng, sương), nhân vật có xương (`people.js`, `face.js`; bốn kiểu nhân vật chính trong `hero.js`, đổi bằng `KIND` trong `film.js`) và bối cảnh (`sets.js`). `film.js` chứa 5 cảnh quay.
+Cùng cách dựng với bản 1, thêm hậu kỳ (`look.js`: viền mực, ánh sáng viền, xóa phông, tia nắng, sương), nhân vật có xương (`people.js`, `face.js`; dàn nhân vật phụ và các kiểu nhân vật chính trong `hero.js`) và bối cảnh (`sets.js`). `film.js` chứa 5 cảnh quay.
 
 Tài nguyên ngoài, đều là CC0 (dùng thương mại được, không cần ghi nguồn), không kèm trong repo. Giải nén vào `../assets/x/`:
 
