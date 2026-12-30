@@ -1,5 +1,6 @@
 import {THREE,V,cl,lerp,ss,io,back,rnd,wob,toon,mesh,ctex,Build,Post,LK,ink} from './look.js';
 import {loadPeople,setUAL2,Person,GL} from './people.js';
+import {heroOpts} from './hero.js';
 import {glb,sky,facade,lampPost,cafe,planter,tree,particles,crack,glow,signT,cab,dust} from './sets.js';
 const W=1920,H=1080,R=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});R.setSize(W,H,false);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.outputColorSpace=THREE.LinearSRGBColorSpace;R.localClippingEnabled=true;R.setClearColor(0,1);
 const cv=document.getElementById('c');cv.width=W;cv.height=H;const X=cv.getContext('2d');const post=new Post(R,W,H);const cam=new THREE.PerspectiveCamera(35,W/H,.1,2000);
@@ -10,7 +11,7 @@ function look(p,l,fov=35,sh=0,t=0,roll=0){cam.fov=fov;cam.position.set(p.x+wob(t
 const hh=(t)=>[wob(t*.22,2)*.012,wob(t*.19,7)*.01];// handheld drift
 const hit=(t,t0,a=.12,d=.35)=>t<t0?0:a*Math.exp(-(t-t0)/d*2.4);
 const sunUV=d=>{const p=cam.position.clone().addScaledVector(d,500).project(cam);return p.z<1?new THREE.Vector2(p.x*.5+.5,p.y*.5+.5):null};
-const HERO=()=>new Person({ow:4.4,rim:.34});
+let KIND='boy';for(const k of['boy','girl','fox','bot'])window[k]=t=>{KIND=k;return frame(t)};const HERO=()=>new Person(heroOpts(KIND));
 const cast=(i,o={})=>{const s=['#f0bd96','#8a5a3c','#f6cfae','#c98a5e','#5f3d2c','#e6ae86'][i%6];const L=[{hair:'messy',color:'#6b3a22'},{hair:'afro',color:'#1d1518'},{hair:'bob',color:'#2a2035',fem:1},{hair:'quiff',color:'#c98b35',beard:1},{hair:'bun',color:'#1a1420',fem:1},{hair:'pony',color:'#a8452a',fem:1},{hair:'messy',color:'#d9d6d0',glasses:1},{hair:'bald',color:'#33231c',beard:1}][i%8];
  return new Person({lod:1,hood:false,skin:s,top:['#3f6fd0','#f2f2ee','#d8445a','#39414f','#e2a63a','#3f8f7a','#8a6bc0'][i%7],hem:['#2f57a8','#dcdcd6','#b53048','#2c3340','#c08624','#2f7364','#7054a4'][i%7],pants:['#4a4038','#2a2c3a','#efe3d0','#34405c'][i%4],shoe:['#eee','#222','#7a4a30'][i%3],sleeve:i%2?'long':'short',scale:L.fem?.94:1+rnd(i)*.05,bagS:i%5==0?'#b5562f':0,human:{seed:i,...L},...o})};
 const vol=(len,r,c,k)=>{const g=new THREE.ConeGeometry(r,len,32,1,true);g.translate(0,-len/2,0);g.rotateX(-Math.PI/2);const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:2,uniforms:{c:{value:new THREE.Color(c).multiplyScalar(k)},l:{value:len}},vertexShader:'varying float z;varying float f;uniform float l;void main(){z=position.z/l;vec3 n=normalize(normalMatrix*normal);vec4 m=modelViewMatrix*vec4(position,1.);f=abs(dot(n,normalize(-m.xyz)));gl_Position=projectionMatrix*m;}',fragmentShader:'varying float z;varying float f;uniform vec3 c;void main(){float a=pow(1.-clamp(abs(z),0.,1.),1.7)*smoothstep(.0,.6,f);gl_FragColor=vec4(c*a,a);}'});const q=new THREE.Mesh(g,m);q.frustumCulled=false;return q};
